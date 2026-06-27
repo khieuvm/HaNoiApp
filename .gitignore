@@ -1,0 +1,24 @@
+# .gitignore — root
+.env
+node_modules/
+.DS_Store
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+.venv/
+*.log
+.flutter-plugins
+.flutter-plugins-dependencies
+.dart_tool/
+*.iml
+.idea/
+*.lock
+ios/Pods/
+ios/Podfile.lock
+macos/Pods/
+macos/Podfile.lock
+.gradle/
+local.properties
+GeneratedPluginRegistrant.*

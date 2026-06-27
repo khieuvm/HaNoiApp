@@ -1,0 +1,166 @@
+import { ContentStatus } from '@prisma/client';
+
+// catId is resolved at seed time via the slug lookup helper
+type EventSeed = {
+  title: string;
+  titleVi: string;
+  description: string;
+  descriptionVi: string;
+  startDate: Date;
+  endDate?: Date;
+  location: string;
+  locationVi: string;
+  address: string;
+  addressVi: string;
+  lat?: number;
+  lng?: number;
+  price: string;
+  source?: string;
+  status: ContentStatus;
+  categorySlug: string;
+};
+
+export const events: EventSeed[] = [
+  {
+    title: 'Hanoi Music Festival 2026',
+    titleVi: 'Lễ hội Âm nhạc Hà Nội 2026',
+    description: 'Annual international music festival with top Vietnamese and global artists. Outdoor stage at Thong Nhat Park.',
+    descriptionVi: 'Lễ hội âm nhạc quốc tế thường niên với sự tham gia của nhiều nghệ sĩ nổi tiếng trong và ngoài nước. Sân khấu ngoài trời tại Công viên Thống Nhất.',
+    startDate: new Date('2026-05-15T18:00:00'),
+    endDate: new Date('2026-05-17T23:00:00'),
+    location: 'Thong Nhat Park',
+    locationVi: 'Công viên Thống Nhất',
+    address: 'Tran Nhan Tong St, Hai Ba Trung, Hanoi',
+    addressVi: 'Phố Trần Nhân Tông, Hai Bà Trưng, Hà Nội',
+    lat: 21.0143,
+    lng: 105.8468,
+    price: '200,000₫',
+    source: 'hanoi.gov.vn',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'music',
+  },
+  {
+    title: 'Temple of Literature Heritage Exhibition',
+    titleVi: 'Triển lãm Di sản Văn Miếu — Quốc Tử Giám',
+    description: 'Exhibition showcasing historical artifacts from the Temple of Literature, Vietnam\'s first university.',
+    descriptionVi: 'Triển lãm trưng bày các hiện vật lịch sử và tư liệu quý về Văn Miếu — Quốc Tử Giám, trường đại học đầu tiên của Việt Nam.',
+    startDate: new Date('2026-05-01T08:00:00'),
+    endDate: new Date('2026-06-30T17:00:00'),
+    location: 'Temple of Literature',
+    locationVi: 'Văn Miếu — Quốc Tử Giám',
+    address: '58 Quoc Tu Giam, Dong Da, Hanoi',
+    addressVi: '58 Quốc Tử Giám, Đống Đa, Hà Nội',
+    lat: 21.0285,
+    lng: 105.8356,
+    price: '30,000₫',
+    source: 'vanmieu.gov.vn',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'culture',
+  },
+  {
+    title: 'Hanoi Marathon 2026',
+    titleVi: 'Giải Marathon Hà Nội 2026',
+    description: 'International marathon through Hanoi\'s iconic streets and landmarks. Distances: 5K, 10K, 21K, 42K.',
+    descriptionVi: 'Giải chạy marathon quốc tế qua các con phố cổ kính và danh lam thắng cảnh của Hà Nội. Các cự ly: 5km, 10km, 21km, 42km.',
+    startDate: new Date('2026-06-07T05:00:00'),
+    location: 'Ba Dinh Square',
+    locationVi: 'Quảng trường Ba Đình',
+    address: 'Ba Dinh Square, Ba Dinh, Hanoi',
+    addressVi: 'Quảng trường Ba Đình, Ba Đình, Hà Nội',
+    lat: 21.0369,
+    lng: 105.8346,
+    price: '500,000₫',
+    source: 'hanoirun.com',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'sports',
+  },
+  {
+    title: 'Old Quarter Street Food Festival',
+    titleVi: 'Lễ hội Ẩm thực Phố cổ',
+    description: 'Street food festival with 50+ stalls featuring Hanoi\'s signature dishes: pho, bun cha, banh cuon, cha ca La Vong.',
+    descriptionVi: 'Lễ hội ẩm thực đường phố quy tụ hơn 50 gian hàng với các món ăn đặc trưng Hà Nội: phở, bún chả, bánh cuốn, chả cá Lã Vọng...',
+    startDate: new Date('2026-05-20T10:00:00'),
+    endDate: new Date('2026-05-22T22:00:00'),
+    location: 'Hoan Kiem Walking Street',
+    locationVi: 'Phố đi bộ Hoàn Kiếm',
+    address: 'Old Quarter, Hoan Kiem, Hanoi',
+    addressVi: 'Phố cổ, Hoàn Kiếm, Hà Nội',
+    lat: 21.0340,
+    lng: 105.8510,
+    price: 'Free',
+    source: 'hanoitourism.gov.vn',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'food-and-drink',
+  },
+  {
+    title: 'Contemporary Art Exhibition: Hanoi Reflections',
+    titleVi: 'Triển lãm Nghệ thuật Đương đại: Phản chiếu Hà Nội',
+    description: 'Contemporary art exhibition by young Hanoi artists, reflecting modern urban life through paintings and installations.',
+    descriptionVi: 'Triển lãm tranh và sắp đặt nghệ thuật đương đại của các nghệ sĩ trẻ Hà Nội, phản ánh đời sống đô thị hiện đại.',
+    startDate: new Date('2026-05-10T09:00:00'),
+    endDate: new Date('2026-07-10T18:00:00'),
+    location: 'Vietnam Fine Arts Museum',
+    locationVi: 'Bảo tàng Mỹ thuật Việt Nam',
+    address: '66 Nguyen Thai Hoc, Ba Dinh, Hanoi',
+    addressVi: '66 Nguyễn Thái Học, Ba Đình, Hà Nội',
+    lat: 21.0288,
+    lng: 105.8383,
+    price: '40,000₫',
+    source: 'vnfam.vn',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'art',
+  },
+  {
+    title: 'Hanoi Book Fair 2026',
+    titleVi: 'Hội sách Hà Nội 2026',
+    description: 'Northern Vietnam\'s largest book fair with thousands of titles from top publishers. Author meet-and-greets and book signings.',
+    descriptionVi: 'Hội sách lớn nhất miền Bắc với hàng ngàn đầu sách từ các NXB hàng đầu. Giao lưu tác giả, ký tặng sách.',
+    startDate: new Date('2026-06-15T08:00:00'),
+    endDate: new Date('2026-06-22T21:00:00'),
+    location: 'Imperial Citadel of Thang Long',
+    locationVi: 'Hoàng thành Thăng Long',
+    address: '19C Hoang Dieu, Ba Dinh, Hanoi',
+    addressVi: '19C Hoàng Diệu, Ba Đình, Hà Nội',
+    lat: 21.0341,
+    lng: 105.8402,
+    price: 'Free',
+    source: 'hanoinews.vn',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'culture',
+  },
+  {
+    title: 'Sunset Jazz at West Lake',
+    titleVi: 'Nhạc Jazz hoàng hôn Hồ Tây',
+    description: 'Outdoor jazz performances by West Lake every Saturday evening. Enjoy music and sunset views.',
+    descriptionVi: 'Chuỗi buổi biểu diễn jazz ngoài trời bên bờ Hồ Tây mỗi tối thứ 7. Thưởng thức âm nhạc và ngắm hoàng hôn.',
+    startDate: new Date('2026-05-03T17:30:00'),
+    endDate: new Date('2026-05-03T20:30:00'),
+    location: 'West Lake',
+    locationVi: 'Hồ Tây',
+    address: 'Thanh Nien Rd, Tay Ho, Hanoi',
+    addressVi: 'Đường Thanh Niên, Tây Hồ, Hà Nội',
+    lat: 21.0545,
+    lng: 105.8283,
+    price: '100,000₫',
+    source: 'westlakejazz.vn',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'music',
+  },
+  {
+    title: 'Hanoi Cycling Tour',
+    titleVi: 'Tour đạp xe khám phá Hà Nội',
+    description: 'Early morning cycling tour through Hanoi\'s streets, lakes and parks. Local guide shares history and culture.',
+    descriptionVi: 'Tour đạp xe buổi sáng sớm qua các con phố, hồ và công viên. Hướng dẫn viên chia sẻ lịch sử và văn hóa.',
+    startDate: new Date('2026-05-25T06:00:00'),
+    location: 'Hoan Kiem Lake',
+    locationVi: 'Hồ Hoàn Kiếm',
+    address: 'Hoan Kiem, Hanoi',
+    addressVi: 'Hoàn Kiếm, Hà Nội',
+    lat: 21.0288,
+    lng: 105.8525,
+    price: '150,000₫',
+    source: 'hanoibiketour.com',
+    status: ContentStatus.PUBLISHED,
+    categorySlug: 'sports',
+  },
+];

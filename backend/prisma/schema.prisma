@@ -1,0 +1,182 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  password     String
+  name         String?
+  avatar       String?
+  role         Role     @default(USER)
+  refreshToken String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  savedEvents    SavedEvent[]
+  savedOffers    SavedOffer[]
+  savedDirectory SavedDirectoryItem[]
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Category {
+  id       String     @id @default(uuid())
+  name     String
+  nameVi   String?
+  slug     String     @unique
+  icon     String?
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+
+  events    Event[]
+  offers    Offer[]
+  directory DirectoryItem[]
+
+  @@map("categories")
+}
+
+model Event {
+  id             String      @id @default(uuid())
+  title          String
+  titleVi        String?
+  description    String?
+  descriptionVi  String?
+  imageUrl    String?
+  startDate   DateTime
+  endDate     DateTime?
+  location    String?
+  locationVi  String?
+  address     String?
+  addressVi   String?
+  lat         Float?
+  lng         Float?
+  price       String?     @default("Free")
+  source      String?
+  sourceUrl   String?
+  status      ContentStatus @default(PENDING)
+  categoryId  String?
+  category    Category?   @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  savedBy SavedEvent[]
+
+  @@map("events")
+}
+
+model Offer {
+  id             String        @id @default(uuid())
+  title          String
+  titleVi        String?
+  description    String?
+  descriptionVi  String?
+  imageUrl    String?
+  discount    String?
+  merchant    String?
+  validFrom   DateTime?
+  validTo     DateTime?
+  promoCode   String?
+  sourceUrl   String?
+  source      String?
+  status      ContentStatus @default(PENDING)
+  categoryId  String?
+  category    Category?     @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  savedBy SavedOffer[]
+
+  @@map("offers")
+}
+
+model DirectoryItem {
+  id             String        @id @default(uuid())
+  name           String
+  nameVi         String?
+  description    String?
+  descriptionVi  String?
+  address     String?
+  addressVi   String?
+  lat         Float?
+  lng         Float?
+  phone       String?
+  website     String?
+  imageUrl    String?
+  images      Json?
+  hours       Json?
+  rating      Float?
+  priceLevel  Int?
+  source      String?
+  status      ContentStatus @default(PENDING)
+  categoryId  String?
+  category    Category?     @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  savedBy SavedDirectoryItem[]
+
+  @@map("directory_items")
+}
+
+model SavedEvent {
+  userId  String
+  eventId String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([userId, eventId])
+  @@map("saved_events")
+}
+
+model SavedOffer {
+  userId  String
+  offerId String
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  offer   Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, offerId])
+  @@map("saved_offers")
+}
+
+model SavedDirectoryItem {
+  userId          String
+  directoryItemId String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  directoryItem   DirectoryItem @relation(fields: [directoryItemId], references: [id], onDelete: Cascade)
+
+  @@id([userId, directoryItemId])
+  @@map("saved_directory_items")
+}
+
+model TransportLine {
+  id          String   @id @default(uuid())
+  name        String
+  type        String   // bus, metro, etc.
+  color       String?
+  stops       Json?
+  schedule    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("transport_lines")
+}
+
+enum ContentStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+}
